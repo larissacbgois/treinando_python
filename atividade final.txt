@@ -1,0 +1,1154 @@
+#1.
+notas = []
+soma = 0
+maior = 0
+menor = 10
+contador_acima_da_media = 0
+contador_abaixo_de_5 = 0
+for i in range(10):
+    nota = float(input("Digite a nota: "))
+    notas.append(nota)
+    soma += nota
+    if nota > maior:
+        maior = nota
+    if nota < menor:
+        menor = nota
+media = soma / len(notas)
+for nota in notas:
+    if nota > media:
+        contador_acima_da_media += 1
+    if nota < 5:
+        contador_abaixo_de_5 += 1
+print("Soma das notas:", soma)
+print("Maior nota:", maior)
+print("Menor nota:", menor)
+print("Média das notas:", media)
+print("Quantidade de notas acima da média:", contador_acima_da_media)
+print("Quantidade de notas abaixo de 5:", contador_abaixo_de_5)
+
+#2.
+relatorio = []
+def situacao_aluno():
+    linha = []
+    media = []
+    situacao = []
+    for i in range(8):
+        nome = input("Digite o nome do aluno: ")
+        media = float(input("Digite a média: "))
+        if media >= 7:
+            situacao.append("Aprovado")
+        elif media >= 5:
+            situacao.append("Recuperação")
+        else:
+            situacao.append("Reprovado") 
+        linha.append(nome)
+    relatorio.append(linha)
+    relatorio.append(situacao)
+situacao_aluno()
+print(relatorio[0][0],":", relatorio[1][0]) 
+print(relatorio[0][1],":", relatorio[1][1])
+print(relatorio[0][2],":", relatorio[1][2])     
+print(relatorio[0][3],":", relatorio[1][3])
+print(relatorio[0][4],":", relatorio[1][4])
+print(relatorio[0][5],":", relatorio[1][5])
+print(relatorio[0][6],":", relatorio[1][6])
+print(relatorio[0][7],":", relatorio[1][7])
+
+#3.
+numeros = []
+
+for i in range(10):
+    num = int(input(f'Digite o {i+1}º número: '))
+    numeros.append(num)
+
+maior_sequencia = 1
+sequencia_atual = 1
+
+for i in range(1, len(numeros)):
+    if numeros[i] > numeros[i - 1]:
+        sequencia_atual += 1
+        if sequencia_atual > maior_sequencia:
+            maior_sequencia = sequencia_atual
+    else:
+        sequencia_atual = 1
+
+print(numeros)
+print(f'A maior sequência crescente consecutiva tem tamanho: {maior_sequencia}')
+
+#4.
+lista = []
+soma = 0
+contador = 0
+for i in range(15):
+    num = int(input("Digite um número: "))
+    if num % 2 == 0 and num > 10:
+        soma = soma + num
+        lista.append(num)
+        contador += 1
+print(soma / contador)
+print(contador)
+print(lista)
+print(soma)
+
+#5.
+nome_qtd = []
+lista_nome = []
+lista_qtd = []
+total = 0
+estoque_menor_q_5 = []
+maior = 0
+menor = 9999999999
+for i in range(12):
+    nome = input("Digite produto:")
+    qtd = int(input("Digite quantidade:"))
+    lista_nome.append(nome)
+    lista_qtd.append(qtd)
+    total = total + qtd
+    if qtd < 5:
+        estoque_menor_q_5.append(nome)
+    if qtd > maior:
+        maior = qtd
+    if qtd < menor:
+        menor = qtd
+indice_maior = lista_qtd.index(maior)
+indice_menor = lista_qtd.index(menor)
+nome_qtd.append(lista_nome)
+nome_qtd.append(lista_qtd)
+print("Quantidade total de produtos:", total)
+print("Produtos com estoque menor que 5:", estoque_menor_q_5)
+print("Produto com maior estoque:", lista_nome[indice_maior])
+print("Produto com menor estoque:", lista_nome[indice_menor])
+        
+#6.
+lista = []
+contador = 0
+
+for i in range(10):
+    nun = int(input('Digite um número: \n'))
+    lista.append(nun)
+
+escolha = int(input('Escolha um número dentre os digitados anteriormente: \n'))  
+for elemento in lista:
+    if elemento == escolha:
+        contador += 1
+
+print(contador)
+
+#7.
+lista = []
+diferentes = []
+for i in range(10):
+    nun = int(input('Digite um número: \n'))
+    lista.append(nun)
+lista.sort(reverse=True)
+for elementos in lista:
+   if elementos != lista[0]:
+    diferentes.append(elementos)
+
+print(diferentes[0])
+
+#8.
+alunos =[]
+
+for i in range(4):
+    nomes = input('Nomes dos alunos: \n')
+    alunos.append(nomes)
+
+pesquisa = input('Pesquise um aluno: \n')
+if pesquisa in alunos:
+    print(f'O aluno {pesquisa} está presente.')
+else:
+    print(f'O aluno {pesquisa} está ausente.')
+
+#9.
+def senha_forte(senha):
+    if len(senha) < 8:
+        return 'Fraca'
+
+    tem_maiuscula = False
+    tem_minuscula = False
+    tem_numero = False
+
+    for caractere in senha:
+        if caractere.isupper():
+            tem_maiuscula = True
+        if caractere.islower():
+            tem_minuscula = True
+        if caractere.isdigit():
+            tem_numero = True
+
+    if tem_maiuscula and tem_minuscula and tem_numero:
+        return 'Forte'
+    else:
+        return 'Fraca'
+
+
+
+print(senha_forte('abc'))          
+print(senha_forte('abcdefgh'))     
+print(senha_forte('Abcdefgh'))    
+print(senha_forte('Abcdefg1')) 
+
+#10.
+idades =[]
+menores = 0
+adultos = 0
+idosos = 0
+soma = 0
+maior=0
+menor = 150
+
+for i in range(8):
+    idade = int(input('Idade dos alunos: \n'))
+    idades.append(idade)
+    soma = soma + idade
+    
+    if idade >= 18 and idade <60:
+        adultos += 1
+    elif idade >= 60:
+        idosos +=1
+    else:
+        menores += 1
+    
+    if idade > maio:
+        maior = idade
+    elif idade < menor:
+        menor = idade
+
+media = soma / 8
+print(f'A quantidade de menores de idade é {menores}')
+print(f'A quantidade de adultos é {adultos}')
+print(f'A quantidade de idosos é {idosos}')
+print(f'A médias de idades é {media} anos')
+print(f'A maior idade é {maior}')
+print(f'A menor idade é {menor}')
+
+
+11.
+turma = []
+
+def aluno(nome):
+    aluno = []
+    for i in range(3):
+        nota = float(input('Digite a nota do aluno: \n'))
+        aluno.append(nota)
+    turma.append(aluno)
+    for nota in aluno:
+        soma = 0
+        for nota in aluno:
+            soma = soma + nota
+    media = soma / 3
+    if media >=7:
+        print(f'Aluno {nome} aprovado')
+    else:
+        print(f'Aluno {nome} reprovado')
+
+  
+aluno('João')
+aluno('Pedro')
+aluno('Ricardo')
+aluno('Benício')
+for aluno in turma:
+    print(aluno)
+
+12.
+matriz = []
+soma = 0
+for i in range(4):
+    linha = []
+    for j in range(4):
+        numero = int(input('Digite um número: \n'))
+        linha.append(numero)
+    matriz.append(linha)
+print(matriz)
+
+soma = 0
+for i in range(4):
+    soma += matriz[i][i]
+
+print(soma)
+
+13.
+matriz = []
+maior = float('-inf')
+pos_linha = 0
+pos_col = 0
+for i in range(3):
+    linha = []
+    for j in range(3):
+        num = int(input('Digite um número: \n'))
+        if num > maior:
+            maior = num
+            pos_linha = i
+            pos_col = j
+        linha.append(num)
+    matriz.append(linha)
+
+print(f'O maior valor encontrado é {maior}')
+print(f'O maior valor encontrado encontra-se na linha {pos_linha}')
+print(f'O maior valor encontrado encontra-se na coluna {j}')
+
+
+14.
+def eh_identidade():
+    matriz = []
+
+    for i in range(3):
+        linha = []
+        for j in range(3):
+            num = int(input('Digite um número: \n'))
+            linha.append(num)
+        matriz.append(linha)
+    if matriz[0] == [1, 0, 0] and matriz[1] == [0, 1, 0] and matriz[2] == [0, 0, 1]:
+        print('É uma matriz identidade')
+    else:
+        print('Não é uma matriz identidade')
+
+eh_identidade()
+
+15.
+matriz = []
+soma_linha = []
+
+for i in range(4):
+    linha = []
+    soma = 0
+    for j in range(4):
+        num = float(input('Digite um número: \n'))
+        linha.append(num)
+        soma += num
+    soma_linha.append(soma)
+    matriz.append(linha)
+
+print(matriz)
+print(soma_linha)
+print(f'Linha 1: soma {soma_linha[0]}')
+print(f'Linha 2: soma= {soma_linha[1]}')
+print(f'Linha 3: soma = {soma_linha[2]}')
+print(f'Linha 4: soma = {soma_linha[3]}')  
+
+16.
+matriz = []
+soma = 0
+index_maior = 0
+
+for  i in range(4):
+    linha = []
+    temporario = 0
+    
+    for j in range(5):
+        num = int(input('Digite um número: \n'))
+        linha.append(num)
+        temporario = temporario + num
+    matriz.append(linha)
+    if temporario > soma:
+        soma = temporario
+        index_maior = i
+
+print(f'A maior soma de linha é {soma}')
+print(f'A linha de maior soma é a {index_maior}')
+
+17.
+a = 0
+b = 0
+c = 0
+d = 0
+nulos = 0
+
+for i in range(30):
+    voto = int(input('Digite o seu voto: \n'))
+    if voto == 1:
+        a += 1
+    elif voto == 2:
+        b += 1
+    elif voto == 3:
+        c += 1
+    elif voto == 4:
+        d += 1
+    else:
+        nulos += 1
+
+print(f'O candidato A recebeu {a} votos')
+print(f'O candidato B recebeu {b} votos')
+print(f'O candidato C recebeu {c} votos')
+print(f'O candidato D recebeu {d} votos')
+print(f'Houve {nulos} votos nulos')
+
+if a > b and a > c and a > d:
+    print('O candidato A venceu a eleição.')
+elif b > a and b > c and b > d:
+    print('O candidato B venceu a eleição.')
+elif c > a and c > b and c > d:
+    print('O candidato C venceu a eleição.')
+elif d > a and d > b and d > c:
+    print('O candidato D venceu a eleição.')
+else:
+    print('Houve empate.')
+
+18.
+def eh_primo(numero):
+    if numero < 2:
+        return False
+    elif numero == 2:
+        return True
+    else:
+        for i in range(2, numero):
+            if numero % i == 0:
+                return False
+            
+        return True
+    
+for j in range(10):
+    num = int(input('Digite um número: \n'))
+    if eh_primo(num):
+        print(f'O número {num} é primo.')
+    else:
+        print(f'O número {num} não é primo.')
+
+19.
+def quantidade_divisores(numero):
+    contador = 0
+    for i in range(1, numero + 1):
+        if numero % i == 0:
+            contador += 1
+    return contador
+          
+print(quantidade_divisores(5))
+
+20.
+lista = []
+maior = 0
+menor = float('inf')
+soma = 0
+
+
+for i in range(10):
+    salario = float(input('Digite o salário do funcionário: \n'))
+    lista.append(salario)
+    soma += salario
+
+    if salario > maior:
+        maior = salario
+    if salario < menor:
+        menor = salario
+
+
+def relatorio():
+    salarios = lista
+    media = soma / 10
+    acima_media = 0
+    for i in lista:
+        if i > media:
+            acima_media += 1
+    print(f'O maior salário é {maior}')
+    print(f'O menor salário é {menor}')
+    print(f'A média salarial é {media}')
+    print(f'Quantidade de funcionários que recebem acima da média: {acima_media}')
+
+
+relatorio()
+
+21.
+lista = []
+positivos_zeros = []
+
+for i in range(12):
+    num = int(input('Digite um número: \n'))
+    lista.append(num)
+    if num >=0:
+        positivos_zeros.append(num)
+
+print(lista)
+print(positivos_zeros)
+
+22.
+lista = []
+cont_1 = 0
+cont_2 = 0
+cont_3 = 0
+cont_4 = 0
+cont_5 = 0
+
+for i in range(10):
+    num = int(input('Digite um número entre 1 e 5: \n'))
+    lista.append(num)
+    if num ==1:
+        cont_1 += 1
+    elif num == 2:
+        cont_2 += 1
+    elif num == 3:
+        cont_3 += 1
+    elif num == 4:
+        cont_4 += 1
+    else:
+        cont_5 += 1
+
+
+print(f'Número 1 apareceu {cont_1} vezes.')
+print(f'Número 2 apareceu {cont_2} vezes.')
+print(f'Número 3 apareceu {cont_3} vezes.')
+print(f'Número 4 apareceu {cont_4} vezes.')
+print(f'Número 5 apareceu {cont_5} vezes.')
+
+23.
+lista = [1, 2, 4, 5, 6, 9, 7]
+
+def lista_inversa():
+    contrario = []
+    contador = -1
+    for i in lista:
+        contrario.append(lista[contador])
+        contador += -1
+    print(contrario)
+
+
+lista_inversa()   
+
+24.
+matriz = []
+vendedores = []
+maior_soma = 0
+lista_somas = []
+vendedor_que_mais_vendeu = 0
+for j in range(5):
+    vendedor = []
+    nome = input('Digite o nome do vendedor: \n')
+    vendedor.append(nome)
+    soma = 0
+    vendas = []
+    for k in range(4):
+        venda = int(input('Digite o total vendido no dia: \n'))
+        soma += venda
+        vendas.append(venda)
+    
+    if soma > maior_soma:
+        maior_soma = soma
+    vendedor.append(soma)
+    lista_somas.append(soma)
+    matriz.append(vendas)
+    vendedores.append(vendedor)
+
+for i in range(len(lista_somas)):
+    if lista_somas[i] == maior_soma:
+        vendedor_que_mais_vendeu = vendedores[i][0]
+
+vendas_por_dia = []
+dia_1 = matriz[0][0] + matriz[1][0] + matriz[2][0] + matriz[3][0] + matriz[4][0]
+vendas_por_dia.append(dia_1)
+dia_2 = matriz[0][1] + matriz[1][1] + matriz[2][1] + matriz[3][1] + matriz[4][1]
+vendas_por_dia.append(dia_2)
+dia_3 = matriz[0][2] + matriz[1][2] + matriz[2][2] + matriz[3][2] + matriz[4][2]
+vendas_por_dia.append(dia_3)
+dia_4 = matriz[0][3] + matriz[1][3] + matriz[2][3] + matriz[3][3] + matriz[4][3]
+vendas_por_dia.append(dia_4)
+
+localizacao_maior_venda_dia = 0
+maior_venda_dia = 0
+for l in range(4):
+    if vendas_por_dia[l] > maior_venda_dia:
+        maior_venda_dia = vendas_por_dia[l]
+        localizacao_maior_venda_dia = l
+
+
+print(matriz)
+print(vendedores)
+print(f'O vendedor {vendedores[0][0]} fez {vendedores[0][1]} vendas')
+print(f'O vendedor {vendedores[1][0]} fez {vendedores[1][1]} vendas')
+print(f'O vendedor {vendedores[2][0]} fez {vendedores[2][1]} vendas')
+print(f'O vendedor {vendedores[3][0]} fez {vendedores[3][1]} vendas')
+print(f'O vendedor {vendedores[4][0]} fez {vendedores[4][1]} vendas')
+print(f'O vendedor com o maior total de vendas foi {vendedor_que_mais_vendeu}')
+print(f'No 1º dia houve {dia_1} vendas')
+print(f'No 2º dia houve {dia_2} vendas')
+print(f'No 3º dia houve {dia_3} vendas')
+print(f'No 4º dia houve {dia_4} vendas')
+print(f'O dia com maior venda foi o {localizacao_maior_venda_dia + 1}º dia')
+
+
+
+25.
+def calcular_cedulas(valor):
+    if valor <= 0:
+        print('Valor inválido.')
+        return
+
+    cedulas = [100, 50, 20, 10, 5, 2]
+    quantidades = {}
+    restante = valor
+
+    for cedula in cedulas:
+        if restante >= cedula:
+            quantidade = restante // cedula
+            quantidades[cedula] = quantidade
+            restante -= cedula * quantidade
+
+    if restante != 0:
+        print(f'Não é possível sacar o valor de R$ {valor}.')
+        return
+
+    print(f'Valor: R$ {valor}')
+    print('Cédulas utilizadas:')
+    for cedula, quantidade in quantidades.items():
+        print(f'  R$ {cedula}: {quantidade} cédula(s)')
+
+
+# Testando a função
+valor = int(input('Digite o valor em reais: '))
+calcular_cedulas(valor)
+
+26.
+def criar_tabuleiro():
+    return [[' ', ' ', ' '],
+            [' ', ' ', ' '],
+            [' ', ' ', ' ']]
+
+
+def imprimir_tabuleiro(tabuleiro):
+    print('     0   1   2')
+    print('   +---+---+---+')
+    for i in range(3):
+        print(f' {i} | {tabuleiro[i][0]} | {tabuleiro[i][1]} | {tabuleiro[i][2]} |')
+        print('   +---+---+---+')
+
+
+def verificar_vencedor(tabuleiro):
+    # Verifica linhas
+    for i in range(3):
+        if tabuleiro[i][0] == tabuleiro[i][1] == tabuleiro[i][2] != ' ':
+            return tabuleiro[i][0]
+
+    # Verifica colunas
+    for j in range(3):
+        if tabuleiro[0][j] == tabuleiro[1][j] == tabuleiro[2][j] != ' ':
+            return tabuleiro[0][j]
+
+    # Verifica diagonal principal (↘)
+    if tabuleiro[0][0] == tabuleiro[1][1] == tabuleiro[2][2] != ' ':
+        return tabuleiro[0][0]
+
+    # Verifica diagonal secundária (↙)
+    if tabuleiro[0][2] == tabuleiro[1][1] == tabuleiro[2][0] != ' ':
+        return tabuleiro[0][2]
+
+    return None
+
+
+# Simulando uma partida
+tabuleiro = criar_tabuleiro()
+jogador = 'X'
+
+for rodada in range(9):
+    imprimir_tabuleiro(tabuleiro)
+    print(f'Vez do jogador: {jogador}')
+
+    linha = int(input('Digite a linha (0, 1 ou 2): '))
+    coluna = int(input('Digite a coluna (0, 1 ou 2): '))
+
+    if tabuleiro[linha][coluna] != ' ':
+        print('Posição ocupada! Tente novamente.')
+        continue
+
+    tabuleiro[linha][coluna] = jogador
+    vencedor = verificar_vencedor(tabuleiro)
+
+    if vencedor:
+        imprimir_tabuleiro(tabuleiro)
+        print(f'O jogador {vencedor} venceu!')
+        break
+
+    if rodada == 8:
+        imprimir_tabuleiro(tabuleiro)
+        print('Empate!')
+
+    jogador = 'O' if jogador == 'X' else 'X'
+
+27.
+matriz = []
+soma = 0
+times =[]
+pontuacao = []
+
+for i in range(8):
+    linha = []
+    nome = input('Digite o nome do time: \n')
+    pontos = int(input('Digite a pontuação do time: \n'))
+    linha.append(nome)
+    linha.append(pontos)
+    times.append(nome) 
+    pontuacao.append(pontos) 
+    soma += pontos
+    matriz.append(linha)
+
+media = soma / 8
+
+acima_media = []
+abaixo_media = []
+
+for i in range(len(pontuacao)):
+    if pontuacao[i] > media:
+        acima_media.append(times[i])
+    elif pontuacao[i] < media:
+        abaixo_media.append(times[i])
+
+pontos_vencedor = 0
+vencedor = 0
+for j in range(1, 8):
+    if pontuacao[j] > pontuacao[j-1]:
+        vencedor = times[j]
+        pontos_vencedor = pontuacao[j]
+
+vencedor_empatado = []
+contador = 0    
+for k in range(len(pontuacao)):
+    if pontuacao[k] == pontos_vencedor:
+        contador += 1
+        vencedor_empatado.append(times[k])
+        
+
+print(f'Times com pontuação acima da média: {acima_media}')
+print(f'Times com pontuação abaixo da média: {abaixo_media}')
+print(f'O(s) vencedor(es) é(são) {vencedor_empatado}.')
+print(f'Há {contador} times empatados na primeira colocação.')
+
+28.
+def preencher_matriz():
+    matriz = []
+    for i in range(6):
+        linha = []
+        print(f'\n--- Produto {i + 1} ---')
+        for j in range(5):
+            vendas = int(input(f'  Vendas do dia {j + 1}: '))
+            linha.append(vendas)
+        matriz.append(linha)
+    return matriz
+
+
+def total_por_produto(matriz):
+    totais = []
+    for i in range(6):
+        total = 0
+        for j in range(5):
+            total += matriz[i][j]
+        totais.append(total)
+    return totais
+
+
+def produto_mais_vendido(totais):
+    maior = 0
+    indice = 0
+    for i in range(len(totais)):
+        if totais[i] > totais[maior]:
+            maior = i
+    return maior
+
+
+def dia_maior_venda(matriz):
+    maior_dia = 0
+    maior_total = 0
+    for j in range(5):
+        total_dia = 0
+        for i in range(6):
+            total_dia += matriz[i][j]
+        if total_dia > maior_total:
+            maior_total = total_dia
+            maior_dia = j
+    return maior_dia, maior_total
+
+
+def media_por_produto(totais):
+    medias = []
+    for total in totais:
+        medias.append(total / 5)
+    return medias
+
+
+def imprimir_relatorio(matriz, totais, medias):
+    print('\n' + '=' * 50)
+    print('           RELATÓRIO DE VENDAS')
+    print('=' * 50)
+
+    # Cabeçalho da matriz
+    print(f'\n{"Produto":<12}', end='')
+    for j in range(5):
+        print(f'{"Dia " + str(j + 1):>8}', end='')
+    print(f'{"Total":>8}  {"Média":>8}')
+    print('-' * 50)
+
+    # Linhas da matriz
+    for i in range(6):
+        print(f'Produto {i + 1:<4}', end='')
+        for j in range(5):
+            print(f'{matriz[i][j]:>8}', end='')
+        print(f'{totais[i]:>8}  {medias[i]:>7.1f}')
+
+    # Total por produto
+    print('\n' + '=' * 50)
+    print('TOTAL VENDIDO POR PRODUTO:')
+    for i in range(6):
+        print(f'  Produto {i + 1}: {totais[i]} unidades')
+
+    # Produto mais vendido
+    indice = produto_mais_vendido(totais)
+    print('\n' + '=' * 50)
+    print(f'PRODUTO MAIS VENDIDO:')
+    print(f'  Produto {indice + 1} com {totais[indice]} unidades vendidas')
+
+    # Dia com maior venda
+    dia, total = dia_maior_venda(matriz)
+    print('\n' + '=' * 50)
+    print(f'DIA COM MAIOR VOLUME DE VENDAS:')
+    print(f'  Dia {dia + 1} com {total} unidades vendidas no total')
+
+    # Média por produto
+    print('\n' + '=' * 50)
+    print('MÉDIA DE VENDAS POR PRODUTO:')
+    for i in range(6):
+        print(f'  Produto {i + 1}: {medias[i]:.1f} unidades/dia')
+
+    print('=' * 50)
+
+
+# Executando o programa
+matriz = preencher_matriz()
+totais = total_por_produto(matriz)
+medias = media_por_produto(totais)
+imprimir_relatorio(matriz, totais, medias)
+
+29.
+def criar_cinema():
+    matriz = []
+    for i in range(5):
+        linha = []
+        for j in range(6):
+            linha.append(0)
+        matriz.append(linha)
+    return matriz
+
+
+def imprimir_mapa(matriz):
+    print('\n===== MAPA DO CINEMA =====')
+    print('     C1  C2  C3  C4  C5  C6')
+    print('  +---+---+---+---+---+---+')
+    for i in range(5):
+        print(f'F{i + 1}', end=' ')
+        for j in range(6):
+            if matriz[i][j] == 0:
+                print('| L ', end='')
+            else:
+                print('| X ', end='')
+        print('|')
+        print('  +---+---+---+---+---+---+')
+    print('\n  L = Livre   X = Ocupada')
+
+
+def verificar_posicao(fileira, cadeira):
+    if fileira < 0 or fileira > 4:
+        return False
+    if cadeira < 0 or cadeira > 5:
+        return False
+    return True
+
+
+def reservar(matriz, fileira, cadeira):
+    if not verificar_posicao(fileira, cadeira):
+        print('Posição inválida! Fileira deve ser 1-5 e cadeira deve ser 1-6.')
+        return
+
+    if matriz[fileira][cadeira] == 1:
+        print(f'Cadeira {cadeira + 1} da fileira {fileira + 1} já está ocupada!')
+    else:
+        matriz[fileira][cadeira] = 1
+        print(f'Cadeira {cadeira + 1} da fileira {fileira + 1} reservada com sucesso!')
+
+
+def contar_ocupacao(matriz):
+    ocupadas = 0
+    for i in range(5):
+        for j in range(6):
+            if matriz[i][j] == 1:
+                ocupadas += 1
+    return ocupadas
+
+
+# Executando o programa
+cinema = criar_cinema()
+
+print('==============================')
+print('   SISTEMA DE RESERVAS')
+print('   Cinema 5x6 — 30 cadeiras')
+print('==============================')
+
+while True:
+    imprimir_mapa(cinema)
+    print('\nDigite -1 na fileira para encerrar.')
+    fileira = int(input('Digite a fileira (1 a 5): '))
+
+    if fileira == -1:
+        break
+
+    cadeira = int(input('Digite a cadeira (1 a 6): '))
+    reservar(cinema, fileira - 1, cadeira - 1)
+
+# Relatório final
+imprimir_mapa(cinema)
+ocupadas = contar_ocupacao(cinema)
+livres = 30 - ocupadas
+
+print('\n===== RELATÓRIO FINAL =====')
+print(f'Total de cadeiras : 30')
+print(f'Cadeiras ocupadas : {ocupadas}')
+print(f'Cadeiras livres   : {livres}')
+print(f'Taxa de ocupação  : {ocupadas / 30 * 100:.1f}%')
+print('===========================')
+
+30.
+def preencher_matriz():
+    matriz = []
+    for i in range(6):
+        linha = []
+        print(f'\n--- Jogador {i + 1} ---')
+        for j in range(5):
+            pontos = int(input(f'  Pontos na partida {j + 1}: '))
+            linha.append(pontos)
+        matriz.append(linha)
+    return matriz
+
+
+def total_por_jogador(matriz):
+    totais = []
+    for i in range(6):
+        total = 0
+        for j in range(5):
+            total += matriz[i][j]
+        totais.append(total)
+    return totais
+
+
+def media_por_jogador(totais):
+    medias = []
+    for total in totais:
+        medias.append(total / 5)
+    return medias
+
+
+def jogador_maior_pontuacao(totais):
+    maior = 0
+    for i in range(1, 6):
+        if totais[i] > totais[maior]:
+            maior = i
+    return maior
+
+
+def partida_maior_pontuacao(matriz):
+    maior_partida = 0
+    maior_total = 0
+    for j in range(5):
+        total_partida = 0
+        for i in range(6):
+            total_partida += matriz[i][j]
+        if total_partida > maior_total:
+            maior_total = total_partida
+            maior_partida = j
+    return maior_partida, maior_total
+
+
+def media_geral(totais):
+    soma = 0
+    for total in totais:
+        soma += total
+    return soma / 6
+
+
+def jogadores_acima_da_media(medias, media_time):
+    acima = []
+    for i in range(6):
+        if medias[i] > media_time:
+            acima.append(i)
+    return acima
+
+
+def imprimir_relatorio(matriz, totais, medias):
+    media_time = media_geral(totais)
+    melhor = jogador_maior_pontuacao(totais)
+    partida, total_partida = partida_maior_pontuacao(matriz)
+    acima = jogadores_acima_da_media(medias, media_time)
+
+    print('\n' + '=' * 60)
+    print('            RELATÓRIO DE DESEMPENHO')
+    print('=' * 60)
+
+    # Matriz completa
+    print(f'\n{"Jogador":<12}', end='')
+    for j in range(5):
+        print(f'{"P" + str(j + 1):>8}', end='')
+    print(f'{"Total":>8}  {"Média":>8}')
+    print('-' * 60)
+
+    for i in range(6):
+        print(f'Jogador {i + 1:<4}', end='')
+        for j in range(5):
+            print(f'{matriz[i][j]:>8}', end='')
+        print(f'{totais[i]:>8}  {medias[i]:>7.1f}')
+
+    # Total por jogador
+    print('\n' + '=' * 60)
+    print('TOTAL DE PONTOS POR JOGADOR:')
+    for i in range(6):
+        print(f'  Jogador {i + 1}: {totais[i]} pontos')
+
+    # Melhor jogador
+    print('\n' + '=' * 60)
+    print('JOGADOR COM MAIOR PONTUAÇÃO TOTAL:')
+    print(f'  Jogador {melhor + 1} com {totais[melhor]} pontos')
+
+    # Partida com maior pontuação
+    print('\n' + '=' * 60)
+    print('PARTIDA COM MAIOR PONTUAÇÃO GERAL:')
+    print(f'  Partida {partida + 1} com {total_partida} pontos no total')
+
+    # Média geral do time
+    print('\n' + '=' * 60)
+    print(f'MÉDIA GERAL DO TIME: {media_time:.1f} pontos por partida')
+
+    # Jogadores acima da média
+    print('\n' + '=' * 60)
+    print('JOGADORES ACIMA DA MÉDIA GERAL:')
+    if len(acima) == 0:
+        print('  Nenhum jogador acima da média geral.')
+    else:
+        for i in acima:
+            print(f'  Jogador {i + 1}: média {medias[i]:.1f} pontos')
+
+    print('=' * 60)
+
+
+# Executando o programa
+matriz = preencher_matriz()
+totais = total_por_jogador(matriz)
+medias = media_por_jogador(totais)
+imprimir_relatorio(matriz, totais, medias)
+
+Desafio
+
+def criar_labirinto():
+    labirinto = [
+        [0, 0, 1, 0, 0],
+        [1, 0, 1, 0, 1],
+        [0, 0, 0, 0, 1],
+        [0, 1, 1, 0, 0],
+        [0, 0, 0, 1, 0]
+    ]
+    return labirinto
+
+
+def imprimir_mapa(labirinto, jogador_linha, jogador_coluna):
+    print('\n===== LABIRINTO =====')
+    print('     C0  C1  C2  C3  C4')
+    print('  +----+----+----+----+----+')
+    for i in range(5):
+        print(f'L{i}', end=' ')
+        for j in range(5):
+            if i == jogador_linha and j == jogador_coluna:
+                print('| JG ', end='')
+            elif i == 4 and j == 4:
+                print('| FN ', end='')
+            elif labirinto[i][j] == 1:
+                print('| ## ', end='')
+            else:
+                print('|    ', end='')
+        print('|')
+        print('  +----+----+----+----+----+')
+    print('\n  JG = Jogador   FN = Fim   ## = Obstáculo')
+
+
+def verificar_posicao(labirinto, linha, coluna):
+    if linha < 0 or linha > 4:
+        return 'fora'
+    if coluna < 0 or coluna > 4:
+        return 'fora'
+    if labirinto[linha][coluna] == 1:
+        return 'obstaculo'
+    if linha == 4 and coluna == 4:
+        return 'destino'
+    return 'livre'
+
+
+def mover(jogador_linha, jogador_coluna, direcao):
+    if direcao == 'cima':
+        return jogador_linha - 1, jogador_coluna
+    elif direcao == 'baixo':
+        return jogador_linha + 1, jogador_coluna
+    elif direcao == 'esquerda':
+        return jogador_linha, jogador_coluna - 1
+    elif direcao == 'direita':
+        return jogador_linha, jogador_coluna + 1
+    else:
+        return jogador_linha, jogador_coluna
+
+
+def imprimir_instrucoes():
+    print('\n==============================')
+    print('   LABIRINTO 5x5')
+    print('==============================')
+    print('  Movimentos disponíveis:')
+    print('    cima    → move para cima')
+    print('    baixo   → move para baixo')
+    print('    esquerda → move para esquerda')
+    print('    direita → move para direita')
+    print('    sair    → encerra o jogo')
+    print('==============================')
+    print('  Saia de [0][0] até [4][4]!')
+    print('==============================')
+
+
+# Executando o programa
+labirinto = criar_labirinto()
+jogador_linha = 0
+jogador_coluna = 0
+movimentos = 0
+
+imprimir_instrucoes()
+
+while True:
+    imprimir_mapa(labirinto, jogador_linha, jogador_coluna)
+    print(f'\nPosição atual: [{jogador_linha}][{jogador_coluna}]')
+    print(f'Movimentos realizados: {movimentos}')
+
+    direcao = input('\nDigite o movimento (cima/baixo/esquerda/direita/sair): ').strip().lower()
+
+    if direcao == 'sair':
+        print('\nVocê desistiu. Até a próxima!')
+        break
+
+    if direcao not in ['cima', 'baixo', 'esquerda', 'direita']:
+        print('Movimento inválido! Use: cima, baixo, esquerda ou direita.')
+        continue
+
+    nova_linha, nova_coluna = mover(jogador_linha, jogador_coluna, direcao)
+    resultado = verificar_posicao(labirinto, nova_linha, nova_coluna)
+
+    if resultado == 'fora':
+        print('Movimento inválido! Você está tentando sair do labirinto.')
+    elif resultado == 'obstaculo':
+        print('Bloqueado! Há um obstáculo nessa direção.')
+    elif resultado == 'destino':
+        jogador_linha = nova_linha
+        jogador_coluna = nova_coluna
+        movimentos += 1
+        imprimir_mapa(labirinto, jogador_linha, jogador_coluna)
+        print('\n🎉 Parabéns! Você chegou ao destino!')
+        print(f'Total de movimentos: {movimentos}')
+        break
+    else:
+        jogador_linha = nova_linha
+        jogador_coluna = nova_coluna
+        movimentos += 1
+        print(f'Movimento realizado! Nova posição: [{jogador_linha}][{jogador_coluna}]')
+
+    
+
+
+    
+    
+
+
